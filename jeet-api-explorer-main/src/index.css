@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Postman-Style Portfolio Design System */
+
+@layer base {
+  :root {
+    /* Postman Dark Theme Colors */
+    --postman-dark: 216 20% 12%;           /* #1E1E1E equivalent */
+    --postman-darker: 216 20% 8%;          /* Darker panels */
+    --postman-light: 214 15% 91%;          /* Light text */
+    --postman-muted: 215 15% 65%;          /* Muted text */
+    
+    /* Method Colors */
+    --get-primary: 195 84% 41%;            /* #17A2B8 - Teal for GET */
+    --get-secondary: 195 84% 35%;          /* Darker teal */
+    --post-primary: 28 85% 53%;            /* #F39C12 - Orange for POST */
+    --post-secondary: 28 85% 45%;          /* Darker orange */
+    
+    /* UI Elements */
+    --panel-bg: 216 18% 15%;               /* Panel backgrounds */
+    --border-color: 215 15% 25%;           /* Borders */
+    --input-bg: 216 15% 18%;               /* Input backgrounds */
+    --hover-bg: 215 15% 20%;               /* Hover states */
+    
+    /* Status Colors */
+    --success: 145 63% 42%;                /* Success green */
+    --error: 0 84% 60%;                    /* Error red */
+    --warning: 45 93% 47%;                 /* Warning yellow */
+    
+    /* Syntax Highlighting */
+    --json-key: 195 100% 75%;              /* JSON keys */
+    --json-string: 145 85% 65%;            /* JSON strings */
+    --json-number: 28 100% 70%;            /* JSON numbers */
+    --json-boolean: 260 100% 80%;          /* JSON booleans */
+    
+    /* Design System Tokens */
+    --background: var(--postman-dark);
+    --foreground: var(--postman-light);
+    --card: var(--panel-bg);
+    --card-foreground: var(--postman-light);
+    --popover: var(--panel-bg);
+    --popover-foreground: var(--postman-light);
+    --primary: var(--get-primary);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--panel-bg);
+    --secondary-foreground: var(--postman-light);
+    --muted: var(--hover-bg);
+    --muted-foreground: var(--postman-muted);
+    --accent: var(--hover-bg);
+    --accent-foreground: var(--postman-light);
+    --destructive: var(--error);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--border-color);
+    --input: var(--input-bg);
+    --ring: var(--get-primary);
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+
+  /* Postman-style scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--postman-darker));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-color));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--postman-muted));
+  }
+
+  /* JSON Syntax Highlighting */
+  .json-key {
+    color: hsl(var(--json-key));
+  }
+
+  .json-string {
+    color: hsl(var(--json-string));
+  }
+
+  .json-number {
+    color: hsl(var(--json-number));
+  }
+
+  .json-boolean {
+    color: hsl(var(--json-boolean));
+  }
+
+  .json-null {
+    color: hsl(var(--postman-muted));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
